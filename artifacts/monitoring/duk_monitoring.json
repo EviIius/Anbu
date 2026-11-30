@@ -1,0 +1,261 @@
+{
+  "region_id": "DUK",
+  "region_name": "Duke Energy Carolinas",
+  "generated_at_utc": "2026-11-30T07:52:54.847857+00:00",
+  "window_days": 10,
+  "health_status": "RETRAIN_RECOMMENDED",
+  "reasons": [
+    "Critical feature drift on `temp_f` (PSI=0.874 >= 0.25).",
+    "Critical feature drift on `cdd` (PSI=0.835 >= 0.25).",
+    "Moderate feature drift on `hdd` (PSI=0.230 >= 0.15).",
+    "Critical feature drift on `origin_demand_mw` (PSI=2.458 >= 0.25).",
+    "Rolling WAPE elevated at 3.26% (1.27x holdout baseline 2.56%).",
+    "90% interval coverage dropped to 81.4% (floor 82%)."
+  ],
+  "summary": {
+    "recent_wape_pct": 3.26,
+    "baseline_wape_pct": 2.56,
+    "wape_ratio": 1.27,
+    "recent_mae_mw": 484.6,
+    "recent_coverage_80_pct": 68.2,
+    "recent_coverage_90_pct": 81.4,
+    "max_psi": 2.4583
+  },
+  "thresholds": {
+    "psi_warning": 0.15,
+    "psi_critical": 0.25,
+    "wape_degradation_ratio": 1.35,
+    "min_coverage_90": 0.82,
+    "min_coverage_80": 0.72
+  },
+  "feature_drift": [
+    {
+      "feature": "temp_f",
+      "psi": 0.8741,
+      "ks_statistic": 0.2129,
+      "ks_pvalue": 0.0,
+      "reference_mean": 58.75,
+      "recent_mean": 54.24,
+      "mean_shift": -4.51,
+      "status": "CRITICAL"
+    },
+    {
+      "feature": "cdd",
+      "psi": 0.8348,
+      "ks_statistic": 0.2129,
+      "ks_pvalue": 0.0,
+      "reference_mean": 2.52,
+      "recent_mean": 0.38,
+      "mean_shift": -2.13,
+      "status": "CRITICAL"
+    },
+    {
+      "feature": "hdd",
+      "psi": 0.2297,
+      "ks_statistic": 0.2051,
+      "ks_pvalue": 0.0,
+      "reference_mean": 8.77,
+      "recent_mean": 11.14,
+      "mean_shift": 2.38,
+      "status": "WARNING"
+    },
+    {
+      "feature": "humidity_pct",
+      "psi": 0.0232,
+      "ks_statistic": 0.0429,
+      "ks_pvalue": 0.80891,
+      "reference_mean": 69.93,
+      "recent_mean": 70.11,
+      "mean_shift": 0.18,
+      "status": "OK"
+    },
+    {
+      "feature": "origin_demand_mw",
+      "psi": 2.4583,
+      "ks_statistic": 0.2789,
+      "ks_pvalue": 0.0,
+      "reference_mean": 14512.6,
+      "recent_mean": 14708.94,
+      "mean_shift": 196.34,
+      "status": "CRITICAL"
+    }
+  ],
+  "rolling_performance": [
+    {
+      "date": "2026-10-09",
+      "mae_mw": 194.1,
+      "wape_pct": 1.4,
+      "coverage_80_pct": 91.7,
+      "coverage_90_pct": 100.0,
+      "mean_temp_f": 69.4
+    },
+    {
+      "date": "2026-10-10",
+      "mae_mw": 197.6,
+      "wape_pct": 1.59,
+      "coverage_80_pct": 100.0,
+      "coverage_90_pct": 100.0,
+      "mean_temp_f": 68.8
+    },
+    {
+      "date": "2026-10-11",
+      "mae_mw": 173.2,
+      "wape_pct": 1.38,
+      "coverage_80_pct": 100.0,
+      "coverage_90_pct": 100.0,
+      "mean_temp_f": 65.7
+    },
+    {
+      "date": "2026-10-12",
+      "mae_mw": 410.8,
+      "wape_pct": 3.47,
+      "coverage_80_pct": 66.7,
+      "coverage_90_pct": 95.8,
+      "mean_temp_f": 66.2
+    },
+    {
+      "date": "2026-10-13",
+      "mae_mw": 300.0,
+      "wape_pct": 2.3,
+      "coverage_80_pct": 91.7,
+      "coverage_90_pct": 100.0,
+      "mean_temp_f": 62.1
+    },
+    {
+      "date": "2026-10-14",
+      "mae_mw": 269.6,
+      "wape_pct": 1.95,
+      "coverage_80_pct": 83.3,
+      "coverage_90_pct": 100.0,
+      "mean_temp_f": 66.3
+    },
+    {
+      "date": "2026-10-15",
+      "mae_mw": 352.6,
+      "wape_pct": 2.62,
+      "coverage_80_pct": 100.0,
+      "coverage_90_pct": 100.0,
+      "mean_temp_f": 66.4
+    },
+    {
+      "date": "2026-10-16",
+      "mae_mw": 177.6,
+      "wape_pct": 1.37,
+      "coverage_80_pct": 100.0,
+      "coverage_90_pct": 100.0,
+      "mean_temp_f": 61.4
+    },
+    {
+      "date": "2026-10-17",
+      "mae_mw": 284.3,
+      "wape_pct": 2.2,
+      "coverage_80_pct": 95.8,
+      "coverage_90_pct": 100.0,
+      "mean_temp_f": 60.2
+    },
+    {
+      "date": "2026-10-18",
+      "mae_mw": 249.6,
+      "wape_pct": 1.96,
+      "coverage_80_pct": 95.8,
+      "coverage_90_pct": 100.0,
+      "mean_temp_f": 61.8
+    },
+    {
+      "date": "2026-10-19",
+      "mae_mw": 234.4,
+      "wape_pct": 1.81,
+      "coverage_80_pct": 100.0,
+      "coverage_90_pct": 100.0,
+      "mean_temp_f": 62.8
+    },
+    {
+      "date": "2026-10-20",
+      "mae_mw": 499.8,
+      "wape_pct": 3.48,
+      "coverage_80_pct": 50.0,
+      "coverage_90_pct": 79.2,
+      "mean_temp_f": 54.3
+    },
+    {
+      "date": "2026-10-21",
+      "mae_mw": 1025.6,
+      "wape_pct": 6.0,
+      "coverage_80_pct": 25.0,
+      "coverage_90_pct": 41.7,
+      "mean_temp_f": 46.6
+    },
+    {
+      "date": "2026-10-22",
+      "mae_mw": 1092.1,
+      "wape_pct": 6.16,
+      "coverage_80_pct": 0.0,
+      "coverage_90_pct": 4.2,
+      "mean_temp_f": 44.2
+    },
+    {
+      "date": "2026-10-23",
+      "mae_mw": 617.8,
+      "wape_pct": 3.65,
+      "coverage_80_pct": 54.2,
+      "coverage_90_pct": 83.3,
+      "mean_temp_f": 47.8
+    },
+    {
+      "date": "2026-10-24",
+      "mae_mw": 368.7,
+      "wape_pct": 2.57,
+      "coverage_80_pct": 95.8,
+      "coverage_90_pct": 100.0,
+      "mean_temp_f": 53.1
+    },
+    {
+      "date": "2026-10-25",
+      "mae_mw": 316.8,
+      "wape_pct": 2.38,
+      "coverage_80_pct": 100.0,
+      "coverage_90_pct": 100.0,
+      "mean_temp_f": 56.7
+    },
+    {
+      "date": "2026-10-26",
+      "mae_mw": 370.7,
+      "wape_pct": 2.58,
+      "coverage_80_pct": 87.5,
+      "coverage_90_pct": 100.0,
+      "mean_temp_f": 55.3
+    },
+    {
+      "date": "2026-10-27",
+      "mae_mw": 251.8,
+      "wape_pct": 1.79,
+      "coverage_80_pct": 79.2,
+      "coverage_90_pct": 95.8,
+      "mean_temp_f": 59.8
+    },
+    {
+      "date": "2026-10-28",
+      "mae_mw": 215.9,
+      "wape_pct": 1.59,
+      "coverage_80_pct": 95.8,
+      "coverage_90_pct": 100.0,
+      "mean_temp_f": 58.3
+    },
+    {
+      "date": "2026-10-29",
+      "mae_mw": 171.8,
+      "wape_pct": 1.21,
+      "coverage_80_pct": 87.5,
+      "coverage_90_pct": 100.0,
+      "mean_temp_f": 57.2
+    },
+    {
+      "date": "2026-10-30",
+      "mae_mw": 399.5,
+      "wape_pct": 3.01,
+      "coverage_80_pct": 75.0,
+      "coverage_90_pct": 91.7,
+      "mean_temp_f": 63.2
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+regions:
+  DUK:
+    region_id: DUK
+    name: Duke Energy Carolinas
+    short_name: Carolinas (DUK)
+    eia_respondent: DUK
+    timezone: America/New_York
+    description: >-
+      Compact North & South Carolina balancing authority characterized by
+      humid-subtropical summer air-conditioning peaks and sharp winter morning
+      electric-heating ramps.
+    demand_bounds_mw:
+      min: 4000.0
+      max: 28000.0
+    baseline_profile:
+      base_mw: 11200.0
+      summer_peak_mw: 21500.0
+      winter_peak_mw: 19200.0
+      cooling_slope: 235.0
+      heating_slope: 185.0
+    monitoring:
+      psi_warning: 0.15
+      psi_critical: 0.25
+      wape_degradation_ratio: 1.35
+      min_coverage_90: 0.82
+      min_coverage_80: 0.72
+    stations:
+      - code: CLT
+        name: Charlotte Douglas Intl
+        noaa_station_id: USW00013881
+        lat: 35.2140
+        lon: -80.9431
+        weight: 0.40
+      - code: RDU
+        name: Raleigh-Durham Intl
+        noaa_station_id: USW00013722
+        lat: 35.8776
+        lon: -78.7875
+        weight: 0.25
+      - code: GSO
+        name: Piedmont Triad Intl
+        noaa_station_id: USW00013723
+        lat: 36.0978
+        lon: -79.9373
+        weight: 0.20
+      - code: GSP
+        name: Greenville-Spartanburg Intl
+        noaa_station_id: USW00003870
+        lat: 34.8957
+        lon: -82.2189
+        weight: 0.15
+
+  ERCO:
+    region_id: ERCO
+    name: Electric Reliability Council of Texas (ERCOT)
+    short_name: Texas (ERCO)
+    eia_respondent: ERCO
+    timezone: America/Chicago
+    description: >-
+      Standalone Texas interconnection with extreme cooling-driven summer
+      demand peaks, rapid cold-front ramps, and high asymmetric tail risk.
+    demand_bounds_mw:
+      min: 20000.0
+      max: 95000.0
+    baseline_profile:
+      base_mw: 43500.0
+      summer_peak_mw: 84500.0
+      winter_peak_mw: 72000.0
+      cooling_slope: 620.0
+      heating_slope: 520.0
+    monitoring:
+      psi_warning: 0.15
+      psi_critical: 0.25
+      wape_degradation_ratio: 1.35
+      min_coverage_90: 0.82
+      min_coverage_80: 0.72
+    stations:
+      - code: DFW
+        name: Dallas/Fort Worth Intl
+        noaa_station_id: USW00003927
+        lat: 32.8998
+        lon: -97.0403
+        weight: 0.35
+      - code: IAH
+        name: Houston George Bush Intercontinental
+        noaa_station_id: USW00012960
+        lat: 29.9902
+        lon: -95.3368
+        weight: 0.35
+      - code: SAT
+        name: San Antonio Intl
+        noaa_station_id: USW00012921
+        lat: 29.5337
+        lon: -98.4698
+        weight: 0.15
+      - code: AUS
+        name: Austin-Bergstrom Intl
+        noaa_station_id: USW00013904
+        lat: 30.1975
+        lon: -97.6664
+        weight: 0.15

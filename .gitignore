@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Environment & secrets
+.env
+.env.local
+
+# Local runtime data & tracking (keep data/sample and docs/figures committed!)
+data/raw/
+data/processed/
+mlruns/
+mlartifacts/
+mlflow.db
+*.duckdb
+*.duckdb.wal
+artifacts/*.joblib
+artifacts/models/
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+*.tsbuildinfo
+
+# OS & Editors
+.DS_Store
+.vscode/
+.idea/

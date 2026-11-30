@@ -1,0 +1,26 @@
+services:
+  gridpulse:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: gridpulse:latest
+    ports:
+      - "8000:8000"
+    environment:
+      GRIDPULSE_DATA_MODE: ${GRIDPULSE_DATA_MODE:-sample}
+      EIA_API_KEY: ${EIA_API_KEY:-}
+      MLFLOW_TRACKING_URI: sqlite:///mlflow.db
+    volumes:
+      - ./artifacts:/app/artifacts
+      - ./data:/app/data
+    restart: unless-stopped
+
+  mlflow:
+    image: gridpulse:latest
+    profiles: ["mlflow"]
+    command: mlflow ui --backend-store-uri sqlite:///mlflow.db --host 0.0.0.0 --port 5000
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./mlflow.db:/app/mlflow.db
+      - ./mlruns:/app/mlruns

@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: gridpulse
+    runtime: docker
+    plan: free
+    region: virginia
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: GRIDPULSE_DATA_MODE
+        value: sample
+      - key: EIA_API_KEY
+        sync: false
