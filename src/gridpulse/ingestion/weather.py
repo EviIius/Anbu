@@ -108,7 +108,9 @@ class OpenMeteoClient:
                 valid = ~np.isnan(vals)
                 num[valid] += vals[valid] * w[valid]
                 den[valid] += w[valid]
-            out[col] = np.where(den > 0, num / den, np.nan)
+            out[col] = np.divide(
+                num, den, out=np.full_like(num, np.nan, dtype=float), where=den > 0
+            )
         return out
 
     def fetch_historical(
@@ -242,9 +244,10 @@ class NoaaGhcnhClient:
                     yearly_parts.append(part)
                 if yearly_parts:
                     st_df = pd.concat(yearly_parts, ignore_index=True)
+                    start_ts = pd.to_datetime(start_utc, utc=True)
+                    end_ts = pd.to_datetime(end_utc, utc=True)
                     st_df = st_df[
-                        (st_df["timestamp_utc"] >= pd.Timestamp(start_utc, tz="UTC"))
-                        & (st_df["timestamp_utc"] <= pd.Timestamp(end_utc, tz="UTC"))
+                        (st_df["timestamp_utc"] >= start_ts) & (st_df["timestamp_utc"] <= end_ts)
                     ]
                     station_frames.append((station.weight, st_df))
         finally:

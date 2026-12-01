@@ -44,7 +44,7 @@ GridPulse uses **expanding-window rolling-origin temporal cross-validation** wit
 [   Train_k   ] --(24h embargo)--> [ Calibrate_k (21d) ] --(24h embargo)--> [ Eval_k ]
 ```
 
-An untouched **45-day chronological holdout window** (`1,080` non-overlapping 1–24h forecasts per region) evaluates five model variants plus the utility Day-Ahead forecast (`DF`):
+Hyperparameter selection via **Optuna (TPE sampler)** runs strictly inside the chronological CV folds and never accesses the untouched **45-day holdout test window** (`1,080` non-overlapping 1–24h forecasts per region):
 
 ![Model Benchmark Comparison](figures/model_benchmark_comparison.png)
 
@@ -53,10 +53,10 @@ An untouched **45-day chronological holdout window** (`1,080` non-overlapping 1�
    - Initial experiments predicting raw MW directly caused median (`P50`) under-prediction under positive secular load growth because tree leaves cannot extrapolate beyond training extrema.
    - Anchoring the target to `y_residual = target_demand_mw - origin_roll_168h_mean` (strictly $\le t_0$) renders the target trend-stationary across multi-year growth while preserving zero leakage.
 2. **Split Conformalized Quantile Regression (CQR) Rescues Tail Coverage**:
-   - Raw LightGBM quantile regressors severely under-covered out-of-sample peaks (`DUK`: `70.2%` vs `90%` nominal; `ERCO`: `68.3%` vs `90%` nominal).
-   - Computing bucketed Split CQR conformity scores $E_i = \max(\hat{q}_{\alpha/2}(x_i) - y_i,\ y_i - \hat{q}_{1-\alpha/2}(x_i))$ over the chronological 21-day calibration split for horizon buckets (`1–6h`, `7–12h`, `13–24h`) and applying the finite-sample quantile adjustment $Q_{(1-\alpha)(1+1/n)}(E)$ restored empirical coverage to **`89.1%` (`DUK`)** and **`94.4%` (`ERCO`)**, while reducing mean Pinball Loss by **11–12%** and Winkler-90 interval penalty by **17–19%**.
+   - Raw Optuna-tuned LightGBM quantile regressors still severely under-covered out-of-sample peaks (`DUK`: `74.4%` vs `90%` nominal; `ERCO`: `74.2%` vs `90%` nominal).
+   - Computing bucketed Split CQR conformity scores $E_i = \max(\hat{q}_{\alpha/2}(x_i) - y_i,\ y_i - \hat{q}_{1-\alpha/2}(x_i))$ over the chronological 21-day calibration split for horizon buckets (`1–6h`, `7–12h`, `13–24h`) and applying the finite-sample quantile adjustment $Q_{(1-\alpha)(1+1/n)}(E)$ restored empirical coverage to **`88.4%` (`DUK`)** and **`95.2%` (`ERCO`)**, while reducing mean Pinball Loss by **9–10%** and Winkler-90 interval penalty by **11–13%**.
 3. **Why Classical SARIMAX Struggled on `ERCO` Shoulder Transitions**:
-   - Fitting `SARIMAX(1,0,0)x(1,0,0,24)` on a 60-day trailing summer window (mid-July to mid-September) produced reasonable accuracy on `DUK` (`6.70%` WAPE) but degraded sharply on `ERCO` (`19.08%` WAPE) during October's cooling-to-mild shoulder transition, where summer-estimated quadratic `CDD²` parameters over-extrapolated once temperatures dropped. Multi-season regularized splines (`Ridge`: `3.30%` WAPE) and gradient boosting (`LightGBM+CQR`: `2.77%` WAPE) generalized robustly across seasons.
+   - Fitting `SARIMAX(1,0,0)x(1,0,0,24)` on a 60-day trailing summer window (mid-July to mid-September) produced reasonable accuracy on `DUK` (`6.70%` WAPE) but degraded sharply on `ERCO` (`19.08%` WAPE) during October's cooling-to-mild shoulder transition, where summer-estimated quadratic `CDD²` parameters over-extrapolated once temperatures dropped. Multi-season regularized splines (`Ridge`: `3.30%` WAPE) and gradient boosting (`LightGBM+CQR`: `2.67%` WAPE) generalized robustly across seasons.
 
 ---
 
@@ -66,8 +66,8 @@ An untouched **45-day chronological holdout window** (`1,080` non-overlapping 1�
 
 - **Horizon Stability**: Across 1–24 hour lead times, WAPE remains tightly bounded between `2.0%–3.4%`, while horizon-bucketed CQR keeps empirical 90% coverage centered near the `90%` nominal target throughout the day-ahead window.
 - **Regional Physics via TreeSHAP**:
-  - In `ERCO`, `Afternoon Peak × CDD` is by far the largest demand driver (`6,272 MW` mean |SHAP|), nearly double the 7-day baseline anchor (`3,211 MW`).
-  - In `DUK`, `Origin 7d Mean Demand` (`1,032 MW`), `Afternoon Peak × CDD` (`1,001 MW`), and `Heating Degree Days` (`417 MW`) share influence more evenly, reflecting the Carolinas' dual-season heating and cooling climate.
+  - In `ERCO`, `Afternoon Peak × CDD` is by far the largest demand driver (`6,004 MW` mean |SHAP|), more than double the 7-day baseline anchor (`2,822 MW`).
+  - In `DUK`, `Afternoon Peak × CDD` (`976 MW`), `Origin 7d Mean Demand` (`964 MW`), and `Heating Degree Days` (`409 MW`) share influence more evenly, reflecting the Carolinas' dual-season heating and cooling climate.
 
 ---
 
@@ -77,10 +77,10 @@ Training and evaluating on historical observed/reanalysis weather measures perfo
 
 | Region | Weather Noise $\sigma = 0.0^\circ\text{F}$ (Observed) | $\sigma = 1.5^\circ\text{F}$ (Typical NWP) | $\sigma = 3.0^\circ\text{F}$ (Frontal Miss) |
 |---|---|---|---|
-| **`DUK`** | `2.56%` WAPE · `89.1%` Cov90 | `3.11%` WAPE · `82.7%` Cov90 | `3.97%` WAPE · `77.2%` Cov90 |
-| **`ERCO`** | `2.77%` WAPE · `94.4%` Cov90 | `3.04%` WAPE · `92.0%` Cov90 | `3.69%` WAPE · `85.3%` Cov90 |
+| **`DUK`** | `2.52%` WAPE · `88.4%` Cov90 | `3.09%` WAPE · `79.9%` Cov90 | `3.94%` WAPE · `73.4%` Cov90 |
+| **`ERCO`** | `2.67%` WAPE · `95.2%` Cov90 | `2.98%` WAPE · `92.0%` Cov90 | `3.64%` WAPE · `86.1%` Cov90 |
 
-This sensitivity analysis illustrates a key operational takeaway: under frontal-passage forecast misses (`±3°F`), empirical 90% coverage erodes by `9–12` percentage points — motivating adaptive online CQR recalibration or ensemble NWP weather inputs as a natural v2 extension.
+This sensitivity analysis illustrates a key operational takeaway: under frontal-passage forecast misses (`±3°F`), empirical 90% coverage erodes by `9–15` percentage points — motivating adaptive online CQR recalibration or ensemble NWP weather inputs as a natural v2 extension.
 
 ---
 
